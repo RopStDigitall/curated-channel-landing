@@ -18,7 +18,7 @@ const failed = result?.error;
 	<section class="brands-section">
 		<h2>Distribution, Redefined.</h2>
 
-		<p>We aren’t just moving boxes; we are architects of brand prestige. <span class="highlighted">The Curation Channel</span> is a premier distribution showroom dedicated to representing footwear brands in their most elevated form.  At retail and online.</p>
+		<p>Great footwear brands. One easy place to buy them. <span class="highlighted">The Curation Channel</span> puts ordering, inventory, shipping and marketing on one system, run by people who’ve worked the shop floor.</p>
 
 		<div class="logos-section">
 			<a href="https://www.cherokeeofcalifornia.com/" target="_blank" rel="noopener noreferrer">
@@ -47,7 +47,7 @@ const failed = result?.error;
 			<p class="form-error">Something went wrong. Please try again.</p>
 		)}
 		<form class="contact-form" method="POST" action={actions.contact} aria-labelledby="form-heading">
-			<p id="form-heading">Interested in membership?</p>
+			<p id="form-heading">Interested in Membership? Join Now</p>
 			<div class="honeypot" aria-hidden="true">
 				<input type="text" name="_hp" id="_hp" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="display:none" />
 			</div>
@@ -62,6 +62,24 @@ const failed = result?.error;
 			<label for="phone" class="sr-only">Phone number</label>
 			<input type="tel" id="phone" placeholder="Phone number" autocomplete="tel">
 			<input type="hidden" name="phone" id="phone-full">
+			<fieldset class="brand-select">
+				<legend>Please select brands you would like access to:</legend>
+				<label class="check">
+					<input type="checkbox" id="brands-all"> <span>Check ALL</span>
+				</label>
+				<label class="check">
+					<input type="checkbox" name="brands" value="Cherokee"> <span>Cherokee</span>
+				</label>
+				<label class="check">
+					<input type="checkbox" name="brands" value="Woolloomooloo"> <span>Woolloomooloo</span>
+				</label>
+				<label class="check">
+					<input type="checkbox" name="brands" value="Django & Juliette"> <span>Django &amp; Juliette</span>
+				</label>
+				<label class="check">
+					<input type="checkbox" name="brands" value="Zierra"> <span>Zierra</span>
+				</label>
+			</fieldset>
 			<button type="submit">Send</button>
 		</form>
 	</section>
@@ -207,6 +225,37 @@ const failed = result?.error;
 		}
 	}
 
+	.brand-select {
+		border: 0;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: .5em;
+		text-align: left;
+		font-size: 0.9rem;
+
+		legend {
+			padding: 0;
+			margin-bottom: .6em;
+			text-align: left;
+		}
+
+		.check {
+			display: flex;
+			align-items: center;
+			gap: .6em;
+			cursor: pointer;
+		}
+
+		input[type="checkbox"] {
+			width: auto;
+			margin: 0;
+			accent-color: var(--accent-dark);
+		}
+	}
+
 	#form-heading {
 		margin-block-start: 0;
 	}
@@ -253,6 +302,19 @@ const failed = result?.error;
   if (success) {
     setTimeout(() => success.remove(), 5000);
   }
+
+  const allBox = document.querySelector('#brands-all') as HTMLInputElement | null;
+  const brandBoxes = Array.from(
+    document.querySelectorAll<HTMLInputElement>('input[name="brands"]')
+  );
+  allBox?.addEventListener('change', () => {
+    brandBoxes.forEach((b) => (b.checked = allBox.checked));
+  });
+  brandBoxes.forEach((b) =>
+    b.addEventListener('change', () => {
+      if (allBox) allBox.checked = brandBoxes.every((x) => x.checked);
+    })
+  );
 
   let iti: ReturnType<typeof intlTelInput> | null = null;
 

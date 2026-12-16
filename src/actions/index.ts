@@ -9,9 +9,10 @@ export const server = {
       name: z.string().min(1, "Name is required"),
       email: z.string().email("Invalid email"),
       phone: z.string().optional(),
+      brands: z.array(z.string()).optional(),
       _hp: z.string().optional(), // honeypot
     }),
-    handler: async ({ name, email, phone, _hp }, context) => {
+    handler: async ({ name, email, phone, brands, _hp }, context) => {
       if (_hp) {
         return { success: true };
       }
@@ -50,6 +51,7 @@ export const server = {
           <p><strong>Name:</strong> ${name}</p>
           <p><strong>Email:</strong> ${email}</p>
           ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ""}
+          <p><strong>Brands requested:</strong> ${brands && brands.length ? brands.join(", ") : "None selected"}</p>
         `,
         replyTo: email,
       });
