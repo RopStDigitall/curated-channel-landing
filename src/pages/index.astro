@@ -168,50 +168,68 @@ const failed = result?.error;
 		visibility: hidden;
 	}
 
-	.iti {
+	:global(.iti) {
 		width: 100%;
 	}
 
-	.iti__tel-input {
+	:global(.iti__tel-input) {
 		width: 100% !important;
 	}
 
-	.iti__flag-container .iti__selected-dial-code {
+	:global(.iti__selected-dial-code) {
 		color: rgba(255, 255, 255, 0.85);
 		font-size: 0.875rem;
 	}
 
-	.iti__country-list {
+	:global(.iti__dropdown-content) {
 		background-color: #1a1d26 !important;
-		border: 1px solid rgba(255, 255, 255, 0.12) !important;
-		color: #fff !important;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		color: #fff;
 		border-radius: 8px;
-		box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+		overflow: hidden;
+		text-align: left;
 	}
 
-	.iti__country.iti__highlight,
-	.iti__country:hover {
+	:global(.iti__country-list) {
+		background-color: #1a1d26 !important;
+		color: #fff !important;
+		max-height: 220px;
+	}
+
+	:global(.iti__country) {
+		padding: 8px 12px;
+	}
+
+	:global(.iti__country.iti__highlight),
+	:global(.iti__country:hover) {
 		background-color: rgba(255, 255, 255, 0.08) !important;
 	}
 
-	.iti__dial-code {
+	:global(.iti__dial-code) {
 		color: rgba(255, 255, 255, 0.5) !important;
 	}
 
-	.iti__search-input {
-		background-color: rgba(255, 255, 255, 0.05) !important;
-		color: #fff !important;
-		border-color: rgba(255, 255, 255, 0.15) !important;
-		border-radius: 6px;
+	:global(.iti__divider) {
+		border-bottom-color: rgba(255, 255, 255, 0.12);
 	}
 
-	.iti__selected-country {
+	:global(.iti__search-input) {
+		background-color: rgba(255, 255, 255, 0.05) !important;
+		color: #fff !important;
+		border: 0 !important;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+		border-radius: 0;
+		padding: 10px 12px;
+	}
+
+	:global(.iti__selected-country) {
 		background: transparent;
 		border-radius: 8px 0 0 8px;
 	}
 
-	.iti__selected-country-primary:hover,
-	.iti__selected-country-primary:focus {
+	:global(.iti__selected-country-primary:hover),
+	:global(.iti__selected-country-primary:focus) {
 		background-color: rgba(255, 255, 255, 0.06) !important;
 	}
 
